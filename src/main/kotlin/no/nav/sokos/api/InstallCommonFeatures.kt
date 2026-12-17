@@ -3,13 +3,9 @@ package no.nav.sokos.api
 import com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS
 import com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL
 import com.fasterxml.jackson.annotation.JsonInclude.Value.construct
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.SerializationFeature
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.http.HttpHeaders
-import io.ktor.serialization.jackson.jackson
+import io.ktor.serialization.jackson3.jackson
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.metrics.micrometer.MicrometerMetrics
@@ -31,6 +27,10 @@ import no.nav.sokos.api.entitet.FinnYtelserForOrgnummerRequest
 import no.nav.sokos.logging.secureDebug
 import no.nav.sokos.metrics.Metrics
 import org.slf4j.event.Level
+import tools.jackson.databind.DeserializationFeature
+import tools.jackson.databind.SerializationFeature
+import tools.jackson.databind.cfg.DateTimeFeature
+import tools.jackson.module.kotlin.KotlinModule
 import java.util.UUID
 
 private val klogger = KotlinLogging.logger {}
@@ -57,10 +57,9 @@ fun Application.installCommonFeatures() {
     }
     install(ContentNegotiation) {
         jackson {
-            registerKotlinModule()
-            registerModule(JavaTimeModule())
-            setDefaultPropertyInclusion(construct(NON_NULL, ALWAYS))
-            disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+            addModule(KotlinModule.Builder().build())
+            changeDefaultPropertyInclusion { construct(NON_NULL, ALWAYS) }
+            disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
             disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
             enable(SerializationFeature.INDENT_OUTPUT)
         }

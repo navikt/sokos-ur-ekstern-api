@@ -8,7 +8,7 @@ import io.ktor.client.plugins.logging.DEFAULT
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.serialization.jackson.jackson
+import io.ktor.serialization.jackson3.jackson
 import no.nav.sokos.config.Configuration
 import no.nav.sokos.customConfig
 import org.apache.hc.client5.http.impl.routing.SystemDefaultRoutePlanner
