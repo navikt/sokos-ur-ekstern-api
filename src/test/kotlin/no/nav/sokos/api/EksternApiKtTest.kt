@@ -1,7 +1,6 @@
 package no.nav.sokos.api
 
 import com.atlassian.oai.validator.restassured.OpenApiValidationFilter
-import com.fasterxml.jackson.module.kotlin.readValue
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
@@ -25,6 +24,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
+import tools.jackson.module.kotlin.readValue
 import MOTTAKER_MED_DATA
 import MOTTAKER_KLIENTFEIL
 import MOTTAKER_MANGLER_DATA
@@ -199,7 +199,7 @@ class EksternApiKtTest {
             val port = PORT
             RestAssured.port = port
             RestAssured.config = RestAssuredConfig.config().objectMapperConfig(
-                ObjectMapperConfig().jackson2ObjectMapperFactory { _, _ -> jsonMapper }
+                ObjectMapperConfig().jackson3ObjectMapperFactory { _, _ -> jsonMapper }
             )
         }
 

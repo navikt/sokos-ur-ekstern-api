@@ -13,7 +13,7 @@ repositories {
 val kotlinVersion = "2.4.21"
 val ktorVersion = "3.6.2"
 val nettyVersion = "4.2.22.Final"
-val jacksonVersion = "2.23.1"
+val jacksonVersion = "3.3.1"
 val prometheusVersion = "1.18.0"
 val logbackVersion = "1.6.8"
 val logstashVersion = "9.0"
@@ -21,7 +21,7 @@ val kotlinLoggingVersion = "8.0.4"
 val commonsCodecVersion = "1.23.0"
 val nimbusVersion = "10.10"
 val junitVersion = "6.1.3"
-val restAssuredVersion = "6.0.1"
+val restAssuredVersion = "7.0.0"
 val swaggerRequestValidatorVersion = "3.0.0"
 
 dependencies {
@@ -40,12 +40,10 @@ dependencies {
     implementation("io.ktor:ktor-client-apache5:$ktorVersion")
     implementation("io.ktor:ktor-client-logging:$ktorVersion")
     implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
-    implementation("io.ktor:ktor-client-jackson:$ktorVersion")
-    implementation("io.ktor:ktor-serialization-jackson:$ktorVersion")
+    implementation("io.ktor:ktor-serialization-jackson3:$ktorVersion")
     implementation("io.micrometer:micrometer-registry-prometheus:$prometheusVersion")
-    implementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonVersion")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jacksonVersion")
+    implementation("tools.jackson.core:jackson-databind:$jacksonVersion")
+    implementation("tools.jackson.module:jackson-module-kotlin:$jacksonVersion")
     implementation("commons-codec:commons-codec:$commonsCodecVersion")
     implementation("com.nimbusds:nimbus-jose-jwt:$nimbusVersion")
     implementation("ch.qos.logback:logback-core:$logbackVersion")
