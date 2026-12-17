@@ -6,15 +6,6 @@ on:
 jobs:
   build-pr:
     name: Build and test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # ratchet:actions/setup-java@v3
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-      - uses: gradle/gradle-build-action@ac2d340dc04d9e1113182899e983b5400c17cda1 # ratchet:gradle/gradle-build-action@v3.5.0
-        with:
-          arguments: build shadowjar
+    uses: navikt/pengeflyt-gha-workflows/.github/workflows/gradle-build-pr.yaml@main
+    with:
+      gradle-task: './gradlew build'

@@ -2,30 +2,34 @@ group = "no.nav.sokos"
 version = "1.0-SNAPSHOT"
 
 plugins {
-    kotlin("jvm") version "2.4.10"
-    id("com.gradleup.shadow") version "9.6.1"
+    kotlin("jvm") version "2.4.21"
+    application
 }
 
 repositories {
     mavenCentral()
 }
 
-val kotlinVersion = "2.4.10"
-val ktorVersion = "3.5.1"
-val jacksonVersion = "2.22.3"
-val prometheusVersion = "1.17.0"
-val logbackVersion = "1.6.1"
+val kotlinVersion = "2.4.21"
+val ktorVersion = "3.6.2"
+val nettyVersion = "4.2.22.Final"
+val jacksonVersion = "2.23.1"
+val prometheusVersion = "1.18.0"
+val logbackVersion = "1.6.8"
 val logstashVersion = "9.0"
 val kotlinLoggingVersion = "8.0.4"
-val commonsCodecVersion = "1.22.1"
-val nimbusVersion = "10.9.1"
-val junitVersion = "6.1.2"
+val commonsCodecVersion = "1.23.0"
+val nimbusVersion = "10.10"
+val junitVersion = "6.1.3"
 val restAssuredVersion = "6.0.1"
 val swaggerRequestValidatorVersion = "3.0.0"
 
 dependencies {
+
+    implementation(platform("io.ktor:ktor-bom:$ktorVersion"))
+    implementation(platform("io.netty:netty-bom:$nettyVersion"))
+
     implementation("io.ktor:ktor-server-netty:$ktorVersion")
-    implementation(platform("io.netty:netty-bom:4.2.16.Final"))
     implementation("io.ktor:ktor-server-content-negotiation:$ktorVersion")
     implementation("io.ktor:ktor-server-call-id:$ktorVersion")
     implementation("io.ktor:ktor-server-call-logging:$ktorVersion")
@@ -57,18 +61,17 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
-tasks {
-    shadowJar {
-        enabled = true
-        archiveFileName.set("app.jar")
-        manifest {
-            attributes["Main-Class"] = "no.nav.sokos.MainKt"
-        }
+application {
+    mainClass = "no.nav.sokos.MainKt"
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging {
+        events("passed", "skipped", "failed")
     }
-    test {
-        useJUnitPlatform()
-    }
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
